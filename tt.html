@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Calculatrice</title>
+
+<style>
+body{
+    margin:0;
+    background:#0f2027;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+}
+
+/* INTRO */
+.intro{
+    margin:30px;
+}
+
+.intro h1{
+    color:#00ffff;
+}
+
+/* CALCULATRICE */
+.calculatrice{
+    width:260px;
+    margin:30px auto;
+    background:#111;
+    padding:15px;
+    border-radius:15px;
+}
+
+#ecran{
+    width:100%;
+    height:50px;
+    font-size:22px;
+    text-align:right;
+    margin-bottom:10px;
+}
+
+button{
+    width:55px;
+    height:50px;
+    margin:3px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+/* FOOTER */
+.footer{
+    color:red;
+    font-size:24px;
+    animation:move 3s infinite alternate;
+}
+
+@keyframes move{
+    from{transform:translateX(-100px);}
+    to{transform:translateX(100px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro">
+    <h1>Calculatrice HTML CSS JS</h1>
+    <p>Projet simple pour apprendre JavaScript.</p>
+</div>
+
+<div class="calculatrice">
+    <input id="ecran" disabled><br>
+
+    <button onclick="ajouter('7')">7</button>
+    <button onclick="ajouter('8')">8</button>
+    <button onclick="ajouter('9')">9</button>
+    <button onclick="ajouter('+')">+</button><br>
+
+    <button onclick="ajouter('4')">4</button>
+    <button onclick="ajouter('5')">5</button>
+    <button onclick="ajouter('6')">6</button>
+    <button onclick="ajouter('-')">-</button><br>
+
+    <button onclick="ajouter('1')">1</button>
+    <button onclick="ajouter('2')">2</button>
+    <button onclick="ajouter('3')">3</button>
+    <button onclick="calculer()">=</button><br>
+
+    <button onclick="ajouter('0')">0</button>
+    <button onclick="effacer()">C</button>
+</div>
+
+<div class="footer">
+    BONNE CHANCE ❤️
+</div>
+
+<script>
+let ecran = document.getElementById("ecran");
+
+function ajouter(x){
+    ecran.value += x;
+}
+
+function calculer(){
+    ecran.value = eval(ecran.value);
+}
+
+function effacer(){
+    ecran.value = "";
+}
+</script>
+
+</body>
+</html>
